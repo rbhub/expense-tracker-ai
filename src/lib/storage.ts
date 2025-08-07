@@ -29,12 +29,12 @@ export class StorageService {
   }
 
   static exportToCsv(expenses: Expense[]): string {
-    const headers = ['Date', 'Description', 'Category', 'Amount'];
+    const headers = ['Date', 'Category', 'Amount', 'Description'];
     const rows = expenses.map(expense => [
       expense.date,
-      expense.description,
       expense.category,
-      expense.amount.toString()
+      expense.amount.toString(),
+      expense.description
     ]);
 
     const csvContent = [headers, ...rows]

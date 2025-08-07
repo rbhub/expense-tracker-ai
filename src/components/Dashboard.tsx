@@ -10,11 +10,12 @@ import {
   TrendingUp, 
   Calendar, 
   ShoppingCart,
-  PieChart 
+  PieChart,
+  Download
 } from 'lucide-react';
 
 export default function Dashboard() {
-  const { summary, expenses } = useExpenses();
+  const { summary, expenses, exportExpenses } = useExpenses();
 
   const topCategories = Object.entries(summary.categoryTotals)
     .filter(([, amount]) => amount > 0)
@@ -71,9 +72,20 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600">Track your spending habits and financial insights</p>
+      <div className="flex justify-between items-start">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
+          <p className="text-gray-600">Track your spending habits and financial insights</p>
+        </div>
+        {expenses.length > 0 && (
+          <button
+            onClick={exportExpenses}
+            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            <Download className="mr-2 h-4 w-4" />
+            Export Data
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

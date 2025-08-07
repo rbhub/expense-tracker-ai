@@ -1,20 +1,25 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useExpenses } from '@/contexts/ExpenseContext';
 import { formatCurrency } from '@/lib/utils';
 import { CATEGORY_COLORS, CATEGORY_ICONS } from '@/lib/constants';
 import { ExpenseCategory } from '@/types/expense';
+import CloudExportHub from './CloudExportHub';
 import { 
   DollarSign, 
   TrendingUp, 
   Calendar, 
   ShoppingCart,
-  PieChart 
+  PieChart,
+  Cloud,
+  Zap,
+  Sparkles
 } from 'lucide-react';
 
 export default function Dashboard() {
   const { summary, expenses } = useExpenses();
+  const [isCloudExportOpen, setIsCloudExportOpen] = useState(false);
 
   const topCategories = Object.entries(summary.categoryTotals)
     .filter(([, amount]) => amount > 0)
@@ -71,9 +76,38 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600">Track your spending habits and financial insights</p>
+      <div className="flex justify-between items-start">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
+          <p className="text-gray-600">Track your spending habits and financial insights</p>
+        </div>
+        {expenses.length > 0 && (
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => setIsCloudExportOpen(true)}
+              className="group relative flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 text-white rounded-2xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 overflow-hidden"
+            >
+              {/* Animated background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              
+              {/* Content */}
+              <div className="relative flex items-center">
+                <div className="flex items-center mr-3">
+                  <Cloud className="h-5 w-5 mr-1" />
+                  <Sparkles className="h-4 w-4 animate-pulse" />
+                </div>
+                <div className="text-left">
+                  <div className="font-semibold text-sm">Cloud Export Hub</div>
+                  <div className="text-xs opacity-90">Share • Automate • Sync</div>
+                </div>
+                <Zap className="ml-3 h-4 w-4 opacity-75" />
+              </div>
+
+              {/* Shimmer effect */}
+              <div className="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[200%] transition-transform duration-1000" />
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -217,6 +251,11 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      <CloudExportHub
+        isOpen={isCloudExportOpen}
+        onClose={() => setIsCloudExportOpen(false)}
+      />
     </div>
   );
 }

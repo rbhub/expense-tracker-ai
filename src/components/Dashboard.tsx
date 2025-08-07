@@ -1,20 +1,23 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useExpenses } from '@/contexts/ExpenseContext';
 import { formatCurrency } from '@/lib/utils';
 import { CATEGORY_COLORS, CATEGORY_ICONS } from '@/lib/constants';
 import { ExpenseCategory } from '@/types/expense';
+import ExportModal from './ExportModal';
 import { 
   DollarSign, 
   TrendingUp, 
   Calendar, 
   ShoppingCart,
-  PieChart 
+  PieChart,
+  FileDown
 } from 'lucide-react';
 
 export default function Dashboard() {
   const { summary, expenses } = useExpenses();
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   const topCategories = Object.entries(summary.categoryTotals)
     .filter(([, amount]) => amount > 0)
@@ -71,9 +74,22 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600">Track your spending habits and financial insights</p>
+      <div className="flex justify-between items-start">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
+          <p className="text-gray-600">Track your spending habits and financial insights</p>
+        </div>
+        {expenses.length > 0 && (
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => setIsExportModalOpen(true)}
+              className="flex items-center px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg hover:from-indigo-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+            >
+              <FileDown className="mr-2 h-4 w-4" />
+              Advanced Export
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -217,6 +233,11 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+      />
     </div>
   );
 }
